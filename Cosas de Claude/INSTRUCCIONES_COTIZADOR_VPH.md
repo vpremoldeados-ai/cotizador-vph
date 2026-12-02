@@ -503,3 +503,18 @@ Verificado en local en PC y móvil: botones, pestañas, breadcrumb, CTA de tarje
 - Salida: `Bases para Modulos/CA-30/3.jpg` y `4.jpg`, recorte cuadrado centrado 1024×1024 (`fit: cover`; se pierde algo de los costados del pallet), marca de agua `www.vpremoldeados.com` (Verdana bold 38.8, blanco con sombra, centrada) igual que el resto. Script: `pallet.js` en el scratchpad (copia de la marca de `engine.js` de la sesión de fotos ALENO).
 - `index.html` (CA30): `images` = 1.jpg, 2.jpg, 3.jpg, 4.jpg (cubo, container, pallet 1, pallet 2).
 - Publicado y verificado en vivo (las 4 imágenes cargan; GitHub Pages tardó unos segundos en dar 200 tras el push).
+
+## 28. Se vuelve a agregar el Cubo de Apoyo CA-40 (02/12/2026)
+- Pedido de Marcelo. Datos de `D:\Google Drive VPH\02 PRODUCTOS\BASE DE APOYO\BASE DE APOYO CA-40` (ficha técnica y armado de pallets en PDF + 5 fotos reales). Categoría «Bases para Módulos» con `CA30` y `CA40`; `CA40` también en `PRODUCT_LABELS` y `CRM_CODE_MAP`.
+- `CA40`: precio **$60.743** (= «Precio minorista» del Tablero > Base de Datos > Productos, que es el precio contado con IVA; el cotizador muestra lista $87.420), 144 kg, **12 por pallet** (la ficha/armado de pallets dice 12; el Tablero aún dice 10 y 140 kg → conviene actualizar allá), cubo 400×400×400, chapa 300×300×5, 8 orificios de izaje.
+- Fotos `Bases para Modulos/CA-40/`: 1–3 son las gráficas viejas (render con container, render del cubo, cubo real) y 4–7 son fotos reales nuevas (cuadradas 1024, marca `www.vpremoldeados.com`): cubos en pallet, cubo suelto, chapa superior, pallet completo (script `ca40.js`, mismo estilo que `pallet.js` de la sección 27).
+- Commit falló una vez con `invalid object ... Cordon/1b.jpg`: Drive había perdido un objeto de `.git`; se arregló con `git fetch --refetch origin`, borrar `.git/objects/info/commit-graph*` y `git add` de ese archivo.
+- Verificado en vivo: galería de 7 fotos, precio y cuotas OK.
+
+## 29. Catálogo web v5: ficha «Cubo CA-40» (02/12/2026)
+- La imagen «Elegí tu modelo» (embed, ver sección 25) pasa a **v5**: «MÓDULOS · 2 MODELOS» con CUBO CA-30 y CUBO CA-40. Copias en `Cosas de Claude/catalogo-web-v5/`.
+- **PC**: no había lugar para una 7ª ficha en la fila → se rearmó el lienzo con las fichas recortadas de la v4 y todo el contenido reducido ~8% (escala 0,9176, mismo tamaño 1960×1012). Cordones y Listones quedó alineado bajo Módulos. **Celular**: el CA-40 va en la 2ª columna junto al CA-30 (misma altura 5010).
+- Wix Media: v5 PC `b9d03b_ea81371843be4b168c257c6f8c02b82b~mv2.jpg`, v5 celular `b9d03b_f3c78cb74c2a4b03973b49294c1d8261~mv2.jpg`.
+- Embed `d268f384-…` (rev 4, ahora «Catalogo web: Cubos CA-30 y CA-40 (v5)») cambia la imagen del Editor (v3 o v4) por la v5 y pone alt `catalogo-modelos-*-v5`. Embed `768e11bf-…` (rev 14): zonas `-v5` primero (PC medidas sobre la imagen; celular: CA40 en [51.47,43.71,95.88,55.81]) y `CAT.CA40`.
+- Verificado en vivo (PC y celular): fichas visibles; toques simulados devuelven CA40, CA30, LC60, GC35, TET50, TEC100, L60, CC10 y nada en los huecos.
+- Para regenerar: script `build-v5.js` (scratchpad; usa sharp + Chrome headless con Archivo ExtraBold/Regular de `REDISEÑO WEB\Fonts\PARA SUBIR A WIX`). Lo prolijo sigue siendo cambiar las imágenes en el Editor y apagar el embed.
